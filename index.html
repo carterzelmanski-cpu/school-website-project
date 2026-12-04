@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="A student-friendly, chronological journey from cosmic dust to the living Earth.">
+  <title>Our Living Planet — From Stardust to Earth</title>
+  <style>
+    :root{--ink:#f4f7ff;--muted:#b9c9df;--night:#07111f;--panel:#101f33;--line:#29415e;--gold:#ffcf70;--cyan:#83e5ed;--green:#99e6ae}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% -20%,#193d61 0,transparent 55%),linear-gradient(180deg,#07111f,#091728 50%,#07111f);}
+    a{color:var(--cyan)}
+    .stars,.stars:before,.stars:after{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(1px 1px at 10% 20%,#fff 98%,transparent),radial-gradient(2px 2px at 68% 12%,#b5eaff 98%,transparent),radial-gradient(1px 1px at 88% 64%,#fff 98%,transparent),radial-gradient(1px 1px at 32% 78%,#fff 98%,transparent),radial-gradient(2px 2px at 54% 46%,#ffe4ae 98%,transparent);background-size:380px 340px;opacity:.48;content:""}
+    .stars:before{content:"";background-position:140px 100px;background-size:510px 470px;opacity:.5}.stars:after{content:"";background-position:70px 230px;background-size:620px 520px;opacity:.35}
+    header{min-height:88vh;display:grid;place-items:center;text-align:center;padding:5rem 1.25rem 4rem;position:relative;overflow:hidden}
+    .hero{max-width:920px;position:relative;z-index:1}
+    .eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-size:.78rem;font-weight:800}
+    h1{font-size:clamp(2.7rem,8vw,6.2rem);line-height:.98;letter-spacing:-.055em;margin:.7rem 0 1.2rem}
+    h1 span{color:var(--gold)}
+    .intro{font-size:clamp(1.05rem,2.1vw,1.3rem);color:var(--muted);max-width:690px;margin:0 auto 1.8rem}
+    .hero-art{width:min(90vw,540px);height:auto;margin:1.5rem auto 0;filter:drop-shadow(0 10px 32px #0008)}
+    .button{display:inline-block;padding:.72rem 1.05rem;border-radius:999px;background:var(--gold);color:#182033;text-decoration:none;font-weight:800}
+    nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:1.3rem;flex-wrap:wrap;padding:.7rem 1rem;background:#07111fe8;backdrop-filter:blur(12px);border-block:1px solid #ffffff14}
+    nav a{font-size:.9rem;text-decoration:none;color:var(--muted)}nav a:hover{color:white}
+    main{max-width:1040px;margin:auto;padding:2rem 1.2rem 5rem}
+    .section-heading{text-align:center;margin:3rem 0 2rem}.section-heading h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;margin:.3rem 0}.section-heading p{color:var(--muted);max-width:700px;margin:.7rem auto}
+    .timeline{position:relative;margin:0 auto;max-width:880px}.timeline:before{content:"";position:absolute;left:25px;top:0;bottom:0;width:2px;background:linear-gradient(var(--cyan),#5777ab,var(--gold));opacity:.7}
+    .event{position:relative;padding:0 0 1.2rem 70px}.event:before{content:"";position:absolute;left:17px;top:1.1rem;width:16px;height:16px;border:3px solid var(--night);border-radius:50%;background:var(--cyan);box-shadow:0 0 0 2px var(--cyan)}
+    .event:nth-child(3n):before{background:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+    .card{background:linear-gradient(145deg,#12243aee,#0c1929ee);border:1px solid #ffffff16;border-radius:16px;padding:1.05rem 1.25rem;box-shadow:0 12px 30px #0002}
+    .card-top{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}.number{font-size:.76rem;letter-spacing:.1em;color:var(--cyan);font-weight:900}.when{margin-left:auto;color:var(--gold);font-size:.85rem;font-weight:700}.card h3{margin:.15rem 0 .35rem;font-size:1.12rem}.card p{margin:0;color:#ccdaeb}
+    .note{border-left:3px solid var(--gold);background:#ffcf7010;padding:1rem 1.2rem;border-radius:0 12px 12px 0;color:var(--muted);margin:2rem auto;max-width:880px}
+    .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:1rem;margin:1.4rem 0 2rem}.media-card{border:1px solid #ffffff19;border-radius:16px;overflow:hidden;background:#0d1b2c}.media-card h3{font-size:1rem;margin:.9rem 1rem .25rem}.media-card p{color:var(--muted);font-size:.9rem;margin:0 1rem 1rem}.video-wrap{aspect-ratio:16/9;background:#030914}.video-wrap iframe{width:100%;height:100%;border:0}.media-link{display:block;padding:2rem 1.2rem;text-align:center;background:radial-gradient(circle at center,#25486a,#0a1728);text-decoration:none;font-weight:750}
+    .sources{color:var(--muted);font-size:.95rem}.sources li{padding:.3rem 0}.footer{text-align:center;color:#91a5bd;border-top:1px solid #ffffff17;padding:1.5rem;font-size:.88rem}
+    @media(max-width:600px){header{min-height:82vh}.timeline:before{left:16px}.event{padding-left:48px}.event:before{left:8px}.when{margin-left:0;width:100%}.card{padding:1rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header id="top">
+    <div class="hero">
+      <div class="eyebrow">A 4.6-billion-year story</div>
+      <h1>From <span>stardust</span><br>to a living world</h1>
+      <p class="intro">Earth did not appear all at once. Tiny grains gathered in a cloud of gas and dust, a young Sun formed, and countless changes shaped the planet we call home. Follow the story in real-world chronological order.</p>
+      <a class="button" href="#timeline">Explore the timeline ↓</a>
+      <svg class="hero-art" viewBox="0 0 600 260" role="img" aria-labelledby="art-title art-desc">
+        <title id="art-title">An illustrated young solar system</title><desc id="art-desc">A bright young star at the center of colorful rings of dust, with a small forming planet.</desc>
+        <defs><radialGradient id="sun"><stop stop-color="#fff8c7"/><stop offset=".35" stop-color="#ffc75e"/><stop offset="1" stop-color="#ff783f" stop-opacity=".05"/></radialGradient><linearGradient id="ring"><stop stop-color="#7de7e8" stop-opacity="0"/><stop offset=".48" stop-color="#83e5ed" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/></linearGradient></defs>
+        <ellipse cx="300" cy="132" rx="255" ry="78" fill="none" stroke="url(#ring)" stroke-width="15" transform="rotate(-10 300 132)"/><ellipse cx="300" cy="132" rx="205" ry="54" fill="none" stroke="#b3c9ff" stroke-opacity=".45" stroke-width="2" transform="rotate(-10 300 132)"/><circle cx="300" cy="130" r="78" fill="url(#sun)"/><circle cx="300" cy="130" r="25" fill="#ffda78"/><circle cx="482" cy="100" r="13" fill="#6cb7d4"/><circle cx="115" cy="157" r="4" fill="#fff"/><circle cx="190" cy="94" r="3" fill="#ffd77d"/><circle cx="405" cy="185" r="4" fill="#fff"/><circle cx="235" cy="196" r="2" fill="#fff"/>
+      </svg>
+    </div>
+  </header>
+  <nav aria-label="Page navigation"><a href="#timeline">Timeline</a><a href="#videos">Videos</a><a href="#sources">Sources</a></nav>
+  <main>
+    <section id="timeline">
+      <div class="section-heading"><div class="eyebrow">36 milestones</div><h2>Earth’s story, in order</h2><p>Dates this far back are estimates. “Billion years ago” is shortened to <strong>Ga</strong>; “million years ago” to <strong>Ma</strong>.</p></div>
+      <div class="timeline">
+        <article class="event"><div class="card"><div class="card-top"><span class="number">01</span><span class="when">Before 4.6 billion years ago</span></div><h3>Stars make the ingredients</h3><p>Earlier generations of stars create many elements, including oxygen, silicon, iron, and carbon. When some stars die, they return these materials to space.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">02</span><span class="when">About 4.6 billion years ago</span></div><h3>A stellar nursery gathers dust</h3><p>A cold, dense region inside a giant molecular cloud contains gas and tiny solid grains—stardust mixed with material from older stars.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">03</span><span class="when">About 4.6 billion years ago</span></div><h3>A nearby disturbance may start collapse</h3><p>A shock wave, perhaps from a nearby stellar event, may have helped compress part of the cloud. The exact trigger is still being studied.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">04</span><span class="when">About 4.6 billion years ago</span></div><h3>The cloud collapses under gravity</h3><p>As the cloud contracts, it spins faster and flattens into a disk. This broad process is also seen in young star systems today, including star-forming regions such as the Eagle Nebula.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">05</span><span class="when">About 4.6 billion years ago</span></div><h3>The young Sun ignites</h3><p>Most of the collapsing material collects at the center. When the core becomes hot and dense enough for nuclear fusion, our Sun begins to shine.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">06</span><span class="when">About 4.6 billion years ago</span></div><h3>A spinning disk surrounds the Sun</h3><p>Leftover gas and dust orbit the newborn Sun in a protoplanetary disk. The same basic planet-building process is happening around many young stars.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">07</span><span class="when">About 4.56 billion years ago</span></div><h3>Dust grains begin to stick together</h3><p>Microscopic grains collide and cling, building larger clumps. Your first idea—a tiny speck of dust—is a useful starting image, though Earth formed through many stages, not from one grain alone.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">08</span><span class="when">About 4.56 billion years ago</span></div><h3>Pebbles and rocks grow</h3><p>Collisions, gravity, and electrical forces help solids grow from dust into pebbles, boulders, and larger rocky bodies.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">09</span><span class="when">About 4.56 billion years ago</span></div><h3>Planetesimals take shape</h3><p>Some rocky bodies grow to kilometers across. These planetesimals are the building blocks from which planets can form.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">10</span><span class="when">About 4.56 billion years ago</span></div><h3>The inner disk becomes rocky</h3><p>Close to the hot Sun, water ice and many gases cannot easily remain solid. Rocky and metallic materials dominate the inner solar system, while icy material is more common farther out.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">11</span><span class="when">About 4.56 billion years ago</span></div><h3>Small worlds collide and merge</h3><p>Growing planetesimals tug on one another and collide. Many break apart; others merge and become larger protoplanets.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">12</span><span class="when">About 4.55 billion years ago</span></div><h3>Early Earth grows</h3><p>Repeated impacts add material to the young planet. Earth becomes hot from collisions, compression, and radioactive decay.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">13</span><span class="when">About 4.5 billion years ago</span></div><h3>A giant impact forms the Moon</h3><p>A Mars-sized body often called Theia likely struck the young Earth. Debris thrown into orbit gathered to form the Moon; details of the impact are still researched.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">14</span><span class="when">About 4.5 billion years ago</span></div><h3>Earth separates into layers</h3><p>As the planet melts, dense iron-rich material sinks toward the center and lighter rocky material rises. Earth develops a core, mantle, and early crust.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">15</span><span class="when">About 4.5 billion years ago</span></div><h3>Earth’s magnetic engine develops</h3><p>Movement of electrically conducting liquid metal in the outer core helps generate a magnetic field, which still surrounds our planet today.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">16</span><span class="when">About 4.4 billion years ago</span></div><h3>Some crust becomes solid</h3><p>Mineral crystals preserved in ancient zircon grains suggest that parts of Earth’s crust had cooled—and liquid water may have existed—very early in Earth’s history.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">17</span><span class="when">About 4.4–4.0 billion years ago</span></div><h3>Water and gases shape the surface</h3><p>Water likely came from several sources, including material released from inside Earth and water-bearing asteroids. The proportions and timing are active research questions.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">18</span><span class="when">About 4.1–3.8 billion years ago</span></div><h3>Impacts mark the early solar system</h3><p>Asteroids and comets strike the young planets. The Moon preserves many impact scars; Earth’s older ones are mostly erased by geology.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">19</span><span class="when">At least 3.8 billion years ago</span></div><h3>Evidence of early life appears</h3><p>Ancient rocks contain evidence consistent with life. Exactly when and how life began remains unknown, and scientists continue to test different clues.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">20</span><span class="when">More than 3.5 billion years ago</span></div><h3>Microbial life spreads</h3><p>Single-celled organisms live in Earth’s oceans. For most of the planet’s history, life remains microscopic.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">21</span><span class="when">About 3.5 billion years ago</span></div><h3>Some microbes build layered structures</h3><p>Communities of microbes form stromatolites in shallow water. Fossil stromatolites record some of the long history of early life.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">22</span><span class="when">About 2.4 billion years ago</span></div><h3>Oxygen rises in the atmosphere</h3><p>Photosynthetic microbes release oxygen. Over time, oxygen accumulates in the atmosphere during the Great Oxidation Event, changing Earth’s chemistry.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">23</span><span class="when">About 1.8 billion years ago</span></div><h3>Complex cells become established</h3><p>Eukaryotic cells—with structures such as a nucleus—appear in the fossil record. Their origin was a major turning point in the history of life.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">24</span><span class="when">About 1.2 billion years ago</span></div><h3>Multicellular life develops</h3><p>Some organisms consist of many cooperating cells. Multicellularity evolves in different groups over time.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">25</span><span class="when">About 720–635 million years ago</span></div><h3>Earth experiences extreme ice ages</h3><p>During the Cryogenian Period, glaciers may have reached near the equator. Scientists study how much of the planet was ice-covered and how life endured.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">26</span><span class="when">About 600 million years ago</span></div><h3>Large, soft-bodied animals appear</h3><p>Fossils from the Ediacaran Period show a variety of early complex organisms in the oceans.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">27</span><span class="when">About 541 million years ago</span></div><h3>Animal diversity expands</h3><p>During the Cambrian Period, many animal groups become common in the fossil record. This rapid diversification is known as the Cambrian explosion.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">28</span><span class="when">About 470 million years ago</span></div><h3>Plants begin living on land</h3><p>Early land plants evolve from green algal relatives, gradually changing soils, habitats, and the atmosphere.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">29</span><span class="when">About 370 million years ago</span></div><h3>Forests transform the continents</h3><p>Large forests spread across land. Their buried remains later contribute to coal deposits, and their roots reshape landscapes.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">30</span><span class="when">About 230 million years ago</span></div><h3>Dinosaurs emerge</h3><p>Dinosaurs appear during the Triassic Period and later become some of the most prominent land animals.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">31</span><span class="when">About 200 million years ago</span></div><h3>The continents begin splitting apart</h3><p>The supercontinent Pangaea breaks up. Plate tectonics continues to move continents and open new oceans.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">32</span><span class="when">About 150 million years ago</span></div><h3>Birds evolve from dinosaur ancestors</h3><p>Fossils show that birds belong within the dinosaur family tree. In that sense, some dinosaurs are still alive today as birds.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">33</span><span class="when">66 million years ago</span></div><h3>A mass extinction changes life</h3><p>A large asteroid impact contributes to the extinction of non-avian dinosaurs and many other species. Mammals diversify afterward.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">34</span><span class="when">About 7 million years ago</span></div><h3>Early human relatives evolve</h3><p>In Africa, early members of the human lineage evolve. Human evolution is a branching story, not a straight line.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">35</span><span class="when">About 300,000 years ago</span></div><h3>Homo sapiens appears</h3><p>Our species evolves in Africa and later spreads across the world, adapting to many environments.</p></div></article>
+        <article class="event"><div class="card"><div class="card-top"><span class="number">36</span><span class="when">Today</span></div><h3>Earth keeps changing—and we can study it</h3><p>Rocks, fossils, telescopes, satellites, and spacecraft help us understand our planet’s past and its place in a universe still making stars and worlds.</p></div></article>
+      </div>
+      <p class="note"><strong>About the Eagle Nebula:</strong> It is a real star-forming region where astronomers observe gas, dust, and young stars. It is not where our Solar System is forming today; it helps us see processes similar to those that may have taken place when the Sun and planets formed.</p>
+    </section>
+    <section id="videos">
+      <div class="section-heading"><div class="eyebrow">Watch and explore</div><h2>Space, in motion</h2><p>These embedded YouTube search players point to NASA and astronomy videos about star formation and the Eagle Nebula. Choose a result in the player; video availability and ads are controlled by YouTube.</p></div>
+      <div class="media-grid">
+        <article class="media-card"><div class="video-wrap"><iframe title="YouTube videos about star and solar-system formation" loading="lazy" src="https://www.youtube.com/embed?listType=search&amp;list=NASA%20star%20formation%20protoplanetary%20disk" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>How stars and planetary systems form</h3><p>Explore the cloud, disk, and planet-building stages.</p></article>
+        <article class="media-card"><div class="video-wrap"><iframe title="YouTube videos about the Eagle Nebula" loading="lazy" src="https://www.youtube.com/embed?listType=search&amp;list=NASA%20Eagle%20Nebula%20Pillars%20of%20Creation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>The Eagle Nebula</h3><p>See a nearby stellar nursery and its famous Pillars of Creation.</p></article>
+      </div>
+      <p class="note">The animated starfield and solar-system illustration above are built into this page, so the visual background works even if embedded videos are blocked. Videos are not set to autoplay, which saves data and is friendlier to visitors.</p>
+    </section>
+    <section id="sources">
+      <div class="section-heading"><div class="eyebrow">Keep learning</div><h2>Sources and further reading</h2><p>A school-friendly overview should distinguish well-supported evidence from details scientists are still investigating.</p></div>
+      <ul class="sources">
+        <li><a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noopener">NASA — Solar System facts</a></li>
+        <li><a href="https://science.nasa.gov/solar-system/planets/earth/earth-facts/" target="_blank" rel="noopener">NASA — Earth facts</a></li>
+        <li><a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener">NASA — Stars and how they form</a></li>
+        <li><a href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/" target="_blank" rel="noopener">NASA — Messier 16, the Eagle Nebula</a></li>
+        <li><a href="https://www.usgs.gov/programs/climate-research-and-development-program/science/age-earth" target="_blank" rel="noopener">USGS — The age of Earth</a></li>
+        <li><a href="https://www.si.edu/spotlight/early-life-earth" target="_blank" rel="noopener">Smithsonian — Early life on Earth</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="footer">Made for a school project · A timeline from cosmic dust to the world we share · <a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
